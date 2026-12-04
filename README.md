@@ -16,7 +16,7 @@ reference implementation of the full architecture.
 3. **Record.** A flight recorder keeps the last frames of inputs, hidden activations and actions, and writes an incident file when the override trips.
 4. **Explain (offline, outside the real-time path).** An analyser replays the incident, ranks which input channel and which hidden units
    drive the anomaly, and checks the answer by **ablation against random controls**. Output: `incident_report.md`.
-```mermaid
+   
 ```mermaid
 flowchart LR
     P[Python policy<br/>cognitive path] -->|frames| R[(SPSC ring buffer<br/>lock-free)]
