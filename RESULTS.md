@@ -18,6 +18,5 @@ Publish-to-decision includes waiting for the next 1 ms monitor tick by design, s
 ## Ring buffer stress test under ThreadSanitizer
 
 ```
-FATAL: ThreadSanitizer: unexpected memory mapping 0x639bb7c47000-0x639bb7c49000
+items 2000000, order/content errors 0
 ```
-
