@@ -17,20 +17,20 @@ reference implementation of the full architecture.
 4. **Explain (offline, outside the real-time path).** An analyser replays the incident, ranks which input channel and which hidden units
    drive the anomaly, and checks the answer by **ablation against random controls**. Output: `incident_report.md`.
    
-```mermaid
-flowchart LR
-    P[Python policy<br/>cognitive path] -->|frames| R[(SPSC ring buffer<br/>lock-free)]
-    R --> M[Monitor thread 1 kHz<br/>compiled C++17 monitors]
-    M -->|latched flag| O[Override: safe fallback]
-    O --> P
-    P -->|inputs, activations, actions| F[Flight recorder]
-    M -->|trip| F
-    F --> I[(incident.npz + incident.json)]
-    I --> E[Explain layer<br/>offline, Python]
-    E --> Rep[incident_report.md]
-    S[Strict-subset Python monitor] -->|spectral.transpile + g++| M
-    S -->|reference| D{{differential test}}
-    M --> D
+```text
+[Strict-Subset Python Monitor] ──(spectral.transpile + g++)──► [1 kHz C++17 Monitor Thread]
+              │                                                          ▲          │
+              └───(differential test)────────────────────────────────────┘          │
+                                                                                    ▼ (latched override)
+[Python Policy (Cognitive Path)] ──(frames)──► [Lock-Free SPSC Ring Buffer] ──► [Safe Fallback]
+              │                                                                     │
+              └───(inputs, activations, actions)──► [Flight Recorder] ◄──(trip)─────┘
+                                                            │
+                                                            ▼
+                                           [incident.npz + incident.json]
+                                                            │
+                                                            ▼
+                                           [Offline Explain Layer (Python)] ──► [incident_report.md]
 ```
 
  ## Quick start (Linux or WSL2 Ubuntu on Windows; see docs/RUN_ON_WINDOWS_WSL.md)
