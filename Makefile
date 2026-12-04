@@ -8,4 +8,4 @@ eval:
 results:
 	python3 -m tools.make_results
 tsan:
-	g++ -std=c++17 -O1 -g -fsanitize=thread -pthread -o /tmp/ring_tsan setarch $(shell uname -m) -R runtime/test_ring_tsan.cpp && /tmp/ring_tsan
+	g++ -std=c++17 -O1 -g -fsanitize=thread -pthread -o /tmp/ring_tsan runtime/test_ring_tsan.cpp && setarch $(shell uname -m) -R /tmp/ring_tsan
