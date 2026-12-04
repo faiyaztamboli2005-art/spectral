@@ -19,17 +19,17 @@ reference implementation of the full architecture.
    
 ```mermaid
 flowchart LR
-    P["Python policy\n(cognitive path)"] -->|frames| R[("SPSC ring buffer\n(lock-free)")]
-    R --> M["Monitor thread 1 kHz\n(compiled C++17 monitors)"]
-    M -->|latched flag| O["Override: safe fallback"]
+    P[Python policy<br/>cognitive path] -->|frames| R[(SPSC ring buffer<br/>lock-free)]
+    R --> M[Monitor thread 1 kHz<br/>compiled C++17 monitors]
+    M -->|latched flag| O[Override: safe fallback]
     O --> P
-    P -->|"inputs, activations, actions"| F["Flight recorder"]
+    P -->|inputs, activations, actions| F[Flight recorder]
     M -->|trip| F
-    F --> I[("incident.npz + incident.json")]
-    I --> E["Explain layer\n(offline, Python)"]
-    E --> Rep["incident_report.md"]
-    S["Strict-subset Python monitor"] -->|"spectral.transpile + g++"| M
-    S -->|reference| D(["differential test"])
+    F --> I[(incident.npz + incident.json)]
+    I --> E[Explain layer<br/>offline, Python]
+    E --> Rep[incident_report.md]
+    S[Strict-subset Python monitor] -->|spectral.transpile + g++| M
+    S -->|reference| D{{differential test}}
     M --> D
 ```
 
