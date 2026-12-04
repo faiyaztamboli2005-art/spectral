@@ -84,4 +84,4 @@ measurable monitoring and audit evidence for AI-driven robots.
 
 ## License
 
-Copyright (c) 2026 Faiyaz Rafik. Released under the GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).
+Copyright (c) 2026 Faiyaz Rafik Tamboli. Released under the GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).
