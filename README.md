@@ -18,9 +18,7 @@ reference implementation of the full architecture.
    drive the anomaly, and checks the answer by **ablation against random controls**. Output: `incident_report.md`.
 
 ```mermaid
-%% v2
 flowchart LR
-    ...
     P[Python policy<br/>cognitive path] -->|frames| R[(SPSC ring buffer<br/>lock-free)]
     R --> M[Monitor thread 1 kHz<br/>compiled C++17 monitors]
     M -->|latched flag| O[Override: safe fallback]
