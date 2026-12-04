@@ -1,6 +1,4 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""A tiny, untrained NumPy policy used to exercise the monitor and the explain layer.
-It is NOT a real robot policy. Inputs: 4 joint-state channels, 2 camera-feature channels, 2 radar-feature channels."""
 import numpy as np
 
 CHANNELS = ["joint0", "joint1", "joint2", "joint3", "camera0", "camera1", "radar0", "radar1"]
